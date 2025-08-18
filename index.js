@@ -41,3 +41,18 @@ function FreelanceRow(freelnace) {
   <td>${freelancer.rate}</td>
 `;
 }
+
+// Elements of Freelancers in state //
+function FreelancerRows() {
+  const tbody = document.createElement("tbody");
+  tbody.id - "FreelancerRows";
+  freelancers.forEach((f) => tbody.appendChild(FreelancerRow(f)));
+  return tbody;
+}
+
+// Component Average rate of Freelancer //
+function AverageRateComponent() {
+  const p = document.createElement("p");
+  p.textContent = `Average Rate: $${averageRate}/hr`;
+  return p;
+}
