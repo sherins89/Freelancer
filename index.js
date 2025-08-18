@@ -12,6 +12,10 @@ const PRICE_RANGE = { min: 20, max: 200 };
 const NUM_FREELANCERS = 100;
 // === Constants ===
 
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 // Random Generator//
 function freelancerList() {
   const name = NAMES[getRandomInt(0, NAMES.length - 1)];
