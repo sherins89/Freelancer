@@ -56,3 +56,24 @@ function AverageRateComponent() {
   p.textContent = `Average Rate: $${averageRate}/hr`;
   return p;
 }
+
+//
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = `
+<h1>Freelancer Forum</h1>
+${AverageRateComponent().outerHTML}
+<table border="1" cellspacing="0" cellpadding="6">
+<thead>
+<tr>
+<th>Name</th>
+<th>Occupation</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody id="FreelancerRows"></tbody>
+ </table>
+  `;
+  app.querySelector("#FreelancerRows").replaceWith(FreelancerRows());
+}
+render();
