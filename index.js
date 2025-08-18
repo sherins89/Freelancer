@@ -12,9 +12,32 @@ const PRICE_RANGE = { min: 20, max: 200 };
 const NUM_FREELANCERS = 100;
 // === Constants ===
 
+// Random Generator//
 function freelancerList() {
   const name = NAMES[getRandomInt(0, NAMES.length - 1)];
   const occupation = OCCUPATIONS[getRandomInt(0, OCCUPATIONS.length - 1)];
   const rate = getRandom.Int(PRICE_RANGE.min, PRICE_RANGE.max);
   return { name, occupation, rate };
+}
+
+// Array //
+let freelancers = Array.from({ length: NUM_FREELANCERS }, makeFreelancer);
+
+// Average rate //
+function calculateAverageRate(freelancers) {
+  const total = freelancers.reduce((sum, f) => sum + f.rate, 0);
+  return total / freelancers.length;
+}
+
+//var to store average rate of All Freelancers //
+let averageRate = calculateAverageRate(freelancers);
+
+// Component function  // TD and TR //
+function FreelanceRow(freelnace) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+  <td>${freelancer.name}</td>
+  <td>${freelancer.occupation}</td>
+  <td>${freelancer.rate}</td>
+`;
 }
